@@ -34,5 +34,8 @@ coverage/
 .turbo/
 .pnpm-store/
 
+# Hybridizer Python's pages, fetched from its release tag (scripts/fetch-python-docs.sh)
+/python-docs/
+
 # Misc
 *.local
