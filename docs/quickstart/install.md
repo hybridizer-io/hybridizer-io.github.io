@@ -8,6 +8,11 @@ description: Quick installation checklist for Hybridizer on Windows and Linux.
 
 For a detailed, step-by-step guide, see [Tutorial 1: Setup & Installation](../tutorials/setup).
 
+:::tip Other GPUs, other languages
+- **Python**: `pip install hybridizer-python` — see [Getting Started with Python](../python/getting-started).
+- **AMD or Apple GPUs from C#**: the [HIP](../platforms/hip) and [Metal](../platforms/metal) backends are available in early access.
+:::
+
 ## Quick Checklist
 
 ### Prerequisites

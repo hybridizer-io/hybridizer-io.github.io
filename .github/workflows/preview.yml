@@ -5,6 +5,11 @@ on:
     branches:
       - master
   workflow_dispatch:
+    inputs:
+      python_ref:
+        description: "hybridizer-python ref for /python/ (empty: its newest release tag)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -31,6 +36,11 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Fetch the Hybridizer Python pages
+        env:
+          PYTHON_DOCS_REF: ${{ inputs.python_ref }}
+        run: bash scripts/fetch-python-docs.sh
 
       - name: Build website
         run: npm run build

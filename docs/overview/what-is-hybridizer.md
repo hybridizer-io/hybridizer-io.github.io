@@ -17,6 +17,7 @@ The Hybridizer operates on **intermediate language** — code that has been comp
 |----------------|-------------|
 | **MSIL** | Microsoft Intermediate Language — the .NET platform |
 | **LLVM-IR** | The intermediate representation of LLVM |
+| **Python source** | Through [Hybridizer Python](../python/overview), which transcodes Python functions at run time |
 
 Then, depending on the selected **Flavor** (see [Platforms & Flavors](/platforms/overview)), the Hybridizer generates source code with all the necessary annotations and code hints to make use of the specific features of each hardware architecture.
 
@@ -27,7 +28,7 @@ From a single version of the source intermediate language, **several platforms m
 ## Key Concepts
 
 - **Single-source**: Write idiomatic C#; Hybridizer compiles MSIL to native code.
-- **Multiple backends**: CUDA kernels, OpenMP+CUDA, and vector backends (AVX/AVX512/NEON/POWER).
+- **Multiple backends**: CUDA kernels, HIP (AMD) and Metal (Apple) in early access, OpenMP, and vector backends (AVX/AVX512/NEON/POWER).
 - **Performance**: Leverages backend-specific optimizations (e.g., SIMT on GPU, SIMD on CPU).
 - **Interoperability**: Generated code is callable from your .NET host.
 
@@ -46,13 +47,15 @@ From a single version of the source intermediate language, **several platforms m
 As of today, the following constructs are **not supported** within the code to be transformed:
 
 - Allocating class instances (heap data)
-- `string` type
+- `string` type, `Nullable<T>`, `DateTime`
 - Catching and throwing exceptions (only partially supported)
 - `lock` regions
 - `foreach` (as it uses `try/catch` and heap-related operations)
-- Recursion (though similar features may be achieved using interfaces)
-- Generic functions (generic types are supported)
+- Generic methods (generic types are supported)
+- Arrays of structs whose size is not a multiple of 8 bytes
 - Some combinations of generic types with vectorization (C++ targets such as AVX)
+
+Support also varies by backend (recursion is not available on Metal, for instance). The full, verified matrix per backend is on the [Known Limitations](../reference/known-limitations) page.
 
 :::note
 These limitations only apply to the code that will be transformed to accelerator code. Your host code has no such restrictions.

@@ -35,7 +35,7 @@ Use these terms consistently. The "avoid" column lists phrasings that are imprec
 | **device function** | "device method", "helper kernel" | A method marked `[Kernel]` — callable only from other device code |
 | **kernel** | — | Acceptable as shorthand for device code in general (CUDA usage) |
 | **vectorized function** | "SIMD kernel" | CPU vector equivalent on AVX/NEON backends |
-| **flavor** | "mode", "target", "platform" | The output backend: CUDA, OMP, HIP, AVX, AVX2, AVX512 |
+| **flavor** | "mode", "target", "platform" | The output backend: CUDA, HIP, METAL, OMP, AVX, AVX2, AVX512 |
 | **work distribution** | "parallelism strategy", "thread model" | How work is split across blocks and threads |
 | **data marshalling** | "serialization", "data copy", "memory transfer" | The host↔device data movement layer |
 
