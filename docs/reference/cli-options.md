@@ -31,6 +31,8 @@ Hybridizer.exe --input <assembly> --config <config.xml> --out <directory>
 | Flavor | Description |
 |--------|-------------|
 | `CUDA` | NVIDIA GPU (generates .cu files) |
+| `HIP` | AMD GPU, ROCm (generates `hybridizer.all.hip.cpp` for `hipcc`) — early access, see [HIP Backend](../platforms/hip) |
+| `METAL` | Apple Silicon GPU (MSL embedded in a `.dylib` satellite) — early access, see [Metal Backend](../platforms/metal) |
 | `OMP` | OpenMP CPU multi-threading |
 | `AVX` | Intel/AMD AVX vectorization |
 | `AVX2` | AVX with integer extensions |

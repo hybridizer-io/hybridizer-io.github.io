@@ -68,6 +68,8 @@ const sidebars = {
       items: [
         'platforms/overview',
         'platforms/cuda',
+        'platforms/hip',
+        'platforms/metal',
         'platforms/omp-cuda',
         'platforms/vector-avx-neon'
       ],
@@ -110,6 +112,7 @@ const sidebars = {
         'reference/attributes-and-annotations',
         'reference/cli-options',
         'reference/api-index',
+        'reference/known-limitations',
         'reference/glossary',
         'quickstart/run-and-debug',
         'quickstart/faq-troubleshooting',

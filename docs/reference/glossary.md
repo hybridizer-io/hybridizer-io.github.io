@@ -46,7 +46,7 @@ A method marked for GPU execution, callable from host code. Marked with `[EntryP
 ## F
 
 ### Flavor
-The target output format of the Hybridizer (CUDA, OMP, AVX, etc.). Each flavor generates code for a specific backend.
+The target output format of the Hybridizer (CUDA, HIP, METAL, OMP, AVX, etc.). Each flavor generates code for a specific backend.
 
 ## G
 
@@ -60,6 +60,9 @@ The collection of all blocks launched for a kernel execution.
 A loop pattern where each thread processes multiple elements by striding through the data.
 
 ## H
+
+### HIP
+Heterogeneous-compute Interface for Portability — AMD's GPU programming model (ROCm), close to CUDA. Hybridizer's `HIP` flavor targets AMD GPUs. See [HIP Backend](../platforms/hip).
 
 ### Host
 The CPU that launches kernels and manages device memory.
@@ -84,6 +87,9 @@ In Hybridizer, a device function marked with `[Kernel]`. In CUDA, synonymous wit
 
 ### Marshalling
 The process of converting data between managed (.NET) and native (C/C++) representations.
+
+### Metal
+Apple's GPU API and its shading language (MSL). Hybridizer's `METAL` flavor and Hybridizer Python's `metal` backend target Apple Silicon GPUs. See [Metal Backend](../platforms/metal).
 
 ### MSIL
 Microsoft Intermediate Language — the bytecode format for .NET assemblies.
